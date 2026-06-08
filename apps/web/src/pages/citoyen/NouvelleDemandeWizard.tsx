@@ -80,7 +80,7 @@ interface UploadedPiece {
 
 function getScoreConfig(score: string): { label: string; bg: string; color: string } | null {
   switch (score) {
-    case "conforme":      return { label: "✓ Conforme",     bg: "#DCFCE7", color: "#15803D" };
+    case "conforme":      return { label: "✓ Lisible et complet", bg: "#DCFCE7", color: "#15803D" };
     case "acceptable":   return { label: "⚠ Acceptable",   bg: "#FEF9C3", color: "#854D0E" };
     case "incomplet":    return { label: "⚠ Incomplet",    bg: "#FEF3C7", color: "#92400E" };
     case "non_conforme": return { label: "✗ Non conforme", bg: "#FEE2E2", color: "#DC2626" };
@@ -2229,12 +2229,24 @@ export function NouvelleDemandeWizard() {
                       </div>
                     ) : null}
                     {missing === 0 && (
-                      <div style={{ background: "#F0FDF4", border: "1px solid #86EFAC", borderRadius: 12, padding: "13px 18px", marginBottom: 24, fontSize: 13, color: "#15803D", lineHeight: 1.5 }}>
+                      <div style={{ background: "#F0FDF4", border: "1px solid #86EFAC", borderRadius: 12, padding: "13px 18px", marginBottom: 16, fontSize: 13, color: "#15803D", lineHeight: 1.5 }}>
                         ✓ Votre dossier sera transmis à la mairie de{" "}
                         <strong>{parcel?.commune ?? "votre commune"}</strong>. Vous recevrez un
                         accusé de réception et pourrez suivre l'avancement en temps réel.
                       </div>
                     )}
+
+                    <div style={{ background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 12, padding: "13px 18px", marginBottom: 24, fontSize: 12, color: "#475569", lineHeight: 1.6 }}>
+                      <strong style={{ color: "#0F172A" }}>ℹ️ Information importante</strong>
+                      <p style={{ margin: "6px 0 0" }}>
+                        Les indications de pré-contrôle automatique affichées sur vos pièces
+                        (« lisible et complet », « incomplet »…) sont fournies à titre indicatif
+                        pour vous aider à constituer votre dossier. Elles <strong>n'engagent pas
+                        la mairie</strong> et ne préjugent pas de la décision finale. La
+                        vérification de la conformité réglementaire et l'instruction de votre
+                        demande relèvent exclusivement des agents instructeurs de votre commune.
+                      </p>
+                    </div>
 
                     <div style={{ display: "flex", justifyContent: "space-between" }}>
                       <button

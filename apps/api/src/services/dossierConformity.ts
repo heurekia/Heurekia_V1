@@ -1,5 +1,4 @@
 import path from "path";
-import { fileURLToPath } from "url";
 import { eq } from "drizzle-orm";
 import { db } from "../db.js";
 import {
@@ -26,9 +25,7 @@ import {
 import { ilike } from "drizzle-orm";
 import { communes, commune_documents } from "@heureka-v1/db";
 import type { PieceExtraction } from "./pieceExtractor.js";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const UPLOADS_DIR = path.resolve(__dirname, "../../uploads");
+import { UPLOADS_DIR } from "../config/uploadsDir.js";
 
 // ── Mapping pièce → thèmes PLU vérifiables sur la pièce ──────────────────────
 // Pour chaque famille de pièce, on liste les "topics" de règles que ce document

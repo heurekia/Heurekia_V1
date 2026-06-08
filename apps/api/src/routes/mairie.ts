@@ -11,11 +11,8 @@ import { extractPiece, expectedTypeFromCode } from "../services/pieceExtractor.j
 import Anthropic from "@anthropic-ai/sdk";
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
 import { PDFDocument } from "pdf-lib";
-
-const __dirname_mairie = path.dirname(fileURLToPath(import.meta.url));
-const UPLOADS_DIR_MAIRIE = path.resolve(__dirname_mairie, "../../uploads");
+import { UPLOADS_DIR as UPLOADS_DIR_MAIRIE } from "../config/uploadsDir.js";
 
 // Anthropic limite chaque requête à ~100 pages de PDF. Les gros règlements PLU
 // (200+ pages) sont découpés en tronçons ≤ maxPages, avec un léger chevauchement

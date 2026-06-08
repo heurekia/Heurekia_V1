@@ -8,7 +8,6 @@ import crypto from "crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
 import multer from "multer";
 import { classifyPermit } from "../services/classificationEngine.js";
 import { buildPiecesContext, getPiecesForType } from "../data/piecesRequises.js";
@@ -16,12 +15,7 @@ import { analyzePiece } from "../services/pieceAnalyzer.js";
 import { extractPiece, expectedTypeFromCode, type PieceExtraction } from "../services/pieceExtractor.js";
 import { runDossierConformityAnalysisBackground } from "../services/dossierConformity.js";
 import { computeInstructionDelay } from "../services/instructionDelays.js";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const UPLOADS_DIR = path.resolve(__dirname, "../../uploads");
-
-// Multer requires the destination to exist before write — create it once at boot.
-fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+import { UPLOADS_DIR } from "../config/uploadsDir.js";
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),

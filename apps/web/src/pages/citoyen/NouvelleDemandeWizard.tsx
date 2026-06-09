@@ -83,7 +83,7 @@ function getScoreConfig(score: string): { label: string; bg: string; color: stri
     case "conforme":      return { label: "✓ Lisible et complet", bg: "#DCFCE7", color: "#15803D" };
     case "acceptable":   return { label: "⚠ Acceptable",   bg: "#FEF9C3", color: "#854D0E" };
     case "incomplet":    return { label: "⚠ Incomplet",    bg: "#FEF3C7", color: "#92400E" };
-    case "non_conforme": return { label: "✗ Non conforme", bg: "#FEE2E2", color: "#DC2626" };
+    case "non_conforme": return { label: "✗ À revoir", bg: "#FEE2E2", color: "#DC2626" };
     default: return null;
   }
 }
@@ -2240,7 +2240,7 @@ export function NouvelleDemandeWizard() {
                       <strong style={{ color: "#0F172A" }}>ℹ️ Information importante</strong>
                       <p style={{ margin: "6px 0 0" }}>
                         Les indications de pré-contrôle automatique affichées sur vos pièces
-                        (« lisible et complet », « incomplet »…) sont fournies à titre indicatif
+                        (« lisible et complet », « incomplet », « à revoir »…) sont fournies à titre indicatif
                         pour vous aider à constituer votre dossier. Elles <strong>n'engagent pas
                         la mairie</strong> et ne préjugent pas de la décision finale. La
                         vérification de la conformité réglementaire et l'instruction de votre
